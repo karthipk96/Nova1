@@ -1,0 +1,57 @@
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+import time
+import logging
+from api.routes import router as api_router
+from utils.logging import setup_logging
+
+# Setup logging
+logger = setup_logging()
+
+app = FastAPI(
+    title="Nova1 Backend API",
+    description="A scalable FastAPI backend service with PostgreSQL",
+    version="1.0.0",
+    docs_url="/docs",
+    redoc_url="/redoc"
+)
+
+# CORS middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Configure appropriately for production
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Request timing middleware
+@app.middleware("http")
+async def log_requests(request: Request, call_next):
+    start_time = time.time()
+    response = await call_next(request)
+    process_time = time.time() - start_time
+    logger.info(f"{request.method} {request.url.path} - {response.status_code} - {process_time:.4f}s")
+    return response
+
+# Global exception handler
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    logger.error(f"Global exception: {exc}", exc_info=True)
+    return JSONResponse(
+        status_code=500,
+        content={"message": "Internal server error"}
+    )
+
+# Startup event
+@app.on_event("startup")
+async def startup():
+    logger.info("Nova1 Backend API starting up...")
+
+# Shutdown event
+@app.on_event("shutdown")
+async def shutdown():
+    logger.info("Nova1 Backend API shutting down...")
+
+app.include_router(api_router)
