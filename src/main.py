@@ -3,18 +3,28 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 import time
 import logging
+from contextlib import asynccontextmanager
 from src.api.routes import router as api_router
 from src.utils.logging import setup_logging
 
 # Setup logging
 logger = setup_logging()
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Startup
+    logger.info("Nova1 Backend API starting up...")
+    yield
+    # Shutdown
+    logger.info("Nova1 Backend API shutting down...")
+
 app = FastAPI(
     title="Nova1 Backend API",
     description="A scalable FastAPI backend service with PostgreSQL",
     version="1.0.0",
     docs_url="/docs",
-    redoc_url="/redoc"
+    redoc_url="/redoc",
+    lifespan=lifespan
 )
 
 # CORS middleware
@@ -43,15 +53,5 @@ async def global_exception_handler(request: Request, exc: Exception):
         status_code=500,
         content={"message": "Internal server error"}
     )
-
-# Startup event
-@app.on_event("startup")
-async def startup():
-    logger.info("Nova1 Backend API starting up...")
-
-# Shutdown event
-@app.on_event("shutdown")
-async def shutdown():
-    logger.info("Nova1 Backend API shutting down...")
 
 app.include_router(api_router)
