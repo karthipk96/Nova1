@@ -4,8 +4,13 @@ from fastapi.responses import JSONResponse
 import time
 import logging
 from contextlib import asynccontextmanager
+import os
+from dotenv import load_dotenv
 from src.api.routes import router as api_router
 from src.utils.logging import setup_logging
+
+# Load environment variables from .env file in the project root
+load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), '..', '.env'))
 
 # Setup logging
 logger = setup_logging()
