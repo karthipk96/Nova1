@@ -1,7 +1,7 @@
 from sqlalchemy.future import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from models.user import User
-from schemas.user import UserCreate
+from src.models.user import User
+from src.schemas.user import UserCreate
 
 async def create_user(db: AsyncSession, user: UserCreate):
     db_user = User(name=user.name, email=user.email)

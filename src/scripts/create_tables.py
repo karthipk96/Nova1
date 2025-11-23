@@ -1,6 +1,6 @@
 from sqlalchemy import create_engine
-from models.user import Base
-from configs.settings import settings
+from src.models.user import Base
+from src.configs.settings import settings
 import asyncio
 from sqlalchemy.ext.asyncio import create_async_engine
 

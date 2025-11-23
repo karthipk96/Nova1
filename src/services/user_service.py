@@ -1,5 +1,5 @@
-from schemas.user import UserCreate, UserRead
-from repository.user import create_user, get_user
+from src.schemas.user import UserCreate, UserRead
+from src.repository.user import create_user, get_user
 from sqlalchemy.ext.asyncio import AsyncSession
 
 class UserService:

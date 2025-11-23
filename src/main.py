@@ -3,8 +3,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 import time
 import logging
-from api.routes import router as api_router
-from utils.logging import setup_logging
+from src.api.routes import router as api_router
+from src.utils.logging import setup_logging
 
 # Setup logging
 logger = setup_logging()

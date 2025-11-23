@@ -1,7 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
 from unittest.mock import AsyncMock, patch
-from main import app
+from src.main import app
 
 client = TestClient(app)
 
@@ -10,8 +10,8 @@ def test_health_check():
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
 
-@patch('api.routes.users.user_service.create_user')
-@patch('api.routes.users.get_db')
+@patch('src.api.routes.users.user_service.create_user')
+@patch('src.api.routes.users.get_db')
 def test_create_user(mock_get_db, mock_create_user):
     # Mock the database session
     mock_db = AsyncMock()

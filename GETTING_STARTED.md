@@ -9,18 +9,20 @@ Your scalable FastAPI backend with PostgreSQL is ready for enterprise developmen
 ### Project Structure
 ```
 nova1/
-├── 📁 api/routes/          # API endpoints
-├── 📁 configs/             # Configuration settings
-├── 📁 models/              # Database models
-├── 📁 repository/          # Data access layer
-├── 📁 schemas/             # Pydantic validation schemas
-├── 📁 services/            # Business logic
-├── 📁 tests/               # Test cases
-├── 📁 utils/               # Helper functions
-├── 📁 scripts/             # Utility scripts
-├── 🐳 docker-compose.yml   # Docker services
-├── 🐳 Dockerfile           # Container build
-└── 📋 requirements.txt     # Python dependencies
+├── src/
+│   ├── 📁 api/routes/          # API endpoints
+│   ├── 📁 configs/             # Configuration settings
+│   ├── 📁 models/              # Database models
+│   ├── 📁 repository/          # Data access layer
+│   ├── 📁 schemas/             # Pydantic validation schemas
+│   ├── 📁 services/            # Business logic
+│   ├── 📁 utils/               # Helper functions
+│   ├── 📁 scripts/             # Utility scripts
+│   └── 🐳 main.py              # FastAPI application entry point
+├── test/                       # Test cases
+├── 🐳 docker-compose.yml       # Docker services
+├── 🐳 Dockerfile               # Container build
+└── 📋 requirements.txt         # Python dependencies
 ```
 
 ### 🔧 Features Included

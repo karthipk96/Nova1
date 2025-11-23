@@ -1,5 +1,5 @@
 import pytest
-from utils.helpers import validate_email, format_response, get_current_timestamp
+from src.utils.helpers import validate_email, format_response, get_current_timestamp
 
 def test_validate_email():
     assert validate_email("test@example.com") == True

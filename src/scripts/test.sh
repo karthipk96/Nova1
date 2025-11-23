@@ -10,6 +10,6 @@ pip install -r requirements.txt
 
 # Run tests with coverage
 echo "🔍 Running tests..."
-python -m pytest tests/ -v --tb=short
+python -m pytest test/ -v --tb=short
 
 echo "✅ Tests completed!"

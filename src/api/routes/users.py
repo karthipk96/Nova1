@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
-from schemas.user import UserCreate, UserRead
-from services.user_service import user_service
-from repository.database import SessionLocal
+from src.schemas.user import UserCreate, UserRead
+from src.services.user_service import user_service
+from src.repository.database import SessionLocal
 
 router = APIRouter(prefix="/users", tags=["users"])
 

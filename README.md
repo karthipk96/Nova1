@@ -14,19 +14,20 @@ A scalable FastAPI backend service with PostgreSQL, designed for enterprise grow
 ## Project Structure
 ```
 nova1/
-├── api/routes/          # API route definitions
-├── configs/             # Configuration files
-├── models/              # SQLAlchemy database models
-├── repository/          # Database access layer
-├── schemas/             # Pydantic schemas for validation
-├── services/            # Business logic layer
-├── tests/               # Test cases
-├── utils/               # Utility functions
-├── scripts/             # Database and deployment scripts
-├── main.py              # FastAPI application entry point
-├── requirements.txt     # Python dependencies
-├── docker-compose.yml   # Docker services configuration
-└── Dockerfile           # Container build instructions
+├── src/
+│   ├── api/routes/          # API route definitions
+│   ├── configs/             # Configuration files
+│   ├── models/              # SQLAlchemy database models
+│   ├── repository/          # Database access layer
+│   ├── schemas/             # Pydantic schemas for validation
+│   ├── services/            # Business logic layer
+│   ├── utils/               # Utility functions
+│   ├── scripts/             # Database and deployment scripts
+│   └── main.py              # FastAPI application entry point
+├── test/                    # Test cases
+├── requirements.txt         # Python dependencies
+├── docker-compose.yml       # Docker services configuration
+└── Dockerfile               # Container build instructions
 ```
 
 ## Quick Start
@@ -44,7 +45,7 @@ pip install -r requirements.txt
 cp .env.example .env
 
 # Run the development server
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
+uvicorn src.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 ### 2. Docker Development
