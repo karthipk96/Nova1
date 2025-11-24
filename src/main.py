@@ -59,4 +59,8 @@ async def global_exception_handler(request: Request, exc: Exception):
         content={"message": "Internal server error"}
     )
 
+@app.get("/")
+def root():
+    return {"message": "Nova1 Backend API", "docs": "/docs", "health": "/api/v1/health"}
+
 app.include_router(api_router)
